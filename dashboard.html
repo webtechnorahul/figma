@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Figma Style Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+</head>
+
+<body>
+
+<!-- LEFT SIDEBAR -->
+<div class="left_slide">
+
+  <!-- TOP ICONS -->
+  <div class="function">
+    <i class="ri-menu-2-line main_icon"></i>
+    <i class="ri-file-text-line main_icon"><span>File</span></i>
+    <i class="ri-add-circle-line main_icon"><span>Assets</span></i>
+    <i class="ri-search-line main_icon"><span>Find</span></i>
+    <i class="ri-settings-line main_icon"><span>Variables</span></i>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <h3>Drafts</h3>
+
+    <!-- ✅ PAGES -->
+    <div class="section">
+      <p>
+        <i class="ri-arrow-down-s-line"></i>
+        Pages
+        <span id="addPage">
+          <i class="ri-add-line"></i>
+        </span>
+      </p>
+
+      <!-- pages auto create here -->
+      <div id="pagesList"></div>
+    </div>
+
+    <!-- ✅ LAYERS -->
+    <div class="section">
+      <p>Layers</p>
+      <div id="layers"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAIN AREA -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span>Untitled</span>
+    <button>Share</button>
+  </div>
+
+  <!-- ✅ SINGLE CANVAS ONLY -->
+  <div class="canvas" id="canvas"></div>
+
+  <!-- TOOLS -->
+  <div class="toolbar">
+    <button onclick="addBox()">
+      <i class="ri-rectangle-line"></i>
+    </button>
+
+    <button onclick="addCircle()">
+      <i class="ri-circle-line"></i>
+    </button>
+
+    <button onclick="addText()">
+      <i class="ri-input-method-line"></i>
+    </button>
+
+    <button id="bg_color" class="useColor">
+      <i class="ri-palette-line"></i>
+      <input type="color" value="#14b9c4" id="colorPicker">
+    </button>
+    <button id="text_color" class="useColor">
+      <i class="ri-font-color"></i>
+      <input type="color" value="#14b9c4" id="textColor">
+    </button>
+
+    <button onclick="deleteItem()">
+      <i class="ri-delete-bin-line"></i>
+    </button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
