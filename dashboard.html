@@ -20,7 +20,13 @@
 
   <!-- TOP ICONS -->
   <div class="function">
-    <i class="ri-menu-2-line main_icon"></i>
+    <div class="menu-wrapper">
+  <i class="ri-menu-2-line main_icon" id="menuIcon"></i>
+
+  <div class="menu-tooltip">
+    Go to Home
+  </div>
+</div>
     <i class="ri-file-text-line main_icon"><span>File</span></i>
     <i class="ri-add-circle-line main_icon"><span>Assets</span></i>
     <i class="ri-search-line main_icon"><span>Find</span></i>
@@ -33,9 +39,9 @@
     <h3>Drafts</h3>
 
     <!-- ✅ PAGES -->
-    <div class="section">
+    <div class="section" id="page_sec">
       <p>
-        <i class="ri-arrow-down-s-line"></i>
+        <i class="ri-arrow-down-s-line arrow" onclick="hide()"></i>
         Pages
         <span id="addPage">
           <i class="ri-add-line"></i>
@@ -54,13 +60,21 @@
 
   </div>
 </div>
+<!-- Right sidebar -->
+ <!-- <div class="right_slde">
+  
+  <div class="design"></div>
+ </div> -->
 
 <!-- MAIN AREA -->
 <div class="main">
 
   <!-- TOP BAR -->
   <div class="topbar">
-    <span>Untitled</span>
+    <span id="projectTitle">Untitled</span>
+    <div>
+    <button id="saveBtn">Save</button>
+  </div>
     <button>Share</button>
   </div>
 
