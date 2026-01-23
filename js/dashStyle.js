@@ -4,7 +4,6 @@ const colorPicker = document.getElementById("colorPicker");
 const pagesList = document.getElementById("pagesList");
 const addPageBtn = document.getElementById("addPage");
 const textColor=document.getElementById("textColor");
-const saveBtn = document.getElementById("saveBtn");
 const projectTitle = document.getElementById("projectTitle");
 const widthInput = document.getElementById("widthInput");
 const heightInput = document.getElementById("heightInput");
@@ -59,19 +58,19 @@ function makeDraggable(el) {
 
   el.onmousedown = e => {
     selected = el;
-    rightSideBar.style.display="none";
+    rightSideBar.style.display="block";
     el.style.border= "2px solid red";
     let shiftX = e.clientX - el.offsetLeft;
     let shiftY = e.clientY - el.offsetTop;
 
     document.onmousemove = e => {
 
-      rightSideBar.style.display="block";
+       rightSideBar.style.display="block";
       el.style.left = e.clientX - shiftX + "px";
       el.style.top = e.clientY - shiftY + "px";
     };
     document.onmouseup = () => {
-      rightSideBar.style.display="block";
+      //rightSideBar.style.display="block";
       selected.style.border="none";
       document.onmousemove = null;
     };
@@ -83,9 +82,6 @@ function makeDraggable(el) {
   };
 }
 //save file in localstorage
-saveBtn.onclick = () => {
-  saveProject();
-};
 function saveProject() {
 
   // current page save
@@ -327,7 +323,12 @@ addPageBtn.onclick = () => {
 // default page
 loadProject();
 
-// For use html function | animation
+
+
+/*###############
+ For use html function | animation
+################
+*/
 // menu icon ke liye
 document.getElementById("menuIcon").onclick = () => {
   window.location.href = "index.html";
@@ -524,3 +525,33 @@ function sendToBack() {
 }
 
 
+/*#############
+Responsive function 
+###############
+*/
+function menuDisplay(){
+  let display_menu=document.getElementById("display_menu");
+  let display_menuIcon=document.getElementById("display_menuIcon");
+  let left_slide=document.querySelector(".left_slide");
+    if (display_menu.checked == true){
+      display_menuIcon.innerHTML=`<i class="ri-close-fill"></i>`;
+    left_slide.style.left="0";
+  } else {
+    left_slide.style.left="-100%";
+      display_menuIcon.innerHTML=`<i class="ri-menu-add-line"></i>`;
+}
+}
+function btnDisplay(){
+  let display_btn=document.getElementById("display_btn");
+  let display_btnIcon=document.getElementById("display_btnIcon");
+  let btnDiv=document.querySelector(".btnDiv");
+    if (display_btn.checked == true){
+    display_btnIcon.innerHTML=`<i class="ri-arrow-down-s-fill"></i>`;
+
+    btnDiv.style.top="45px";
+  } else {
+    display_btnIcon.innerHTML=`<i class="ri-arrow-left-s-fill"></i>`;
+
+    btnDiv.style.top="-100%";
+}
+}

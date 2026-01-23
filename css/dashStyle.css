@@ -4,12 +4,12 @@
   box-sizing: border-box;
   font-family: Inter, sans-serif;
 }
-
 body {
   display: flex;
   height: 100vh;
   background: #1e1e1e;
   color: #fff;
+  overflow: hidden;
 }
 .menu-wrapper {
   position: relative;
@@ -52,6 +52,9 @@ body {
   gap:20px;
   padding:15px;
 
+}
+.left_slide i{
+  cursor: pointer;
 }
 /* left side icon css */
 .function .main_icon{
@@ -111,6 +114,7 @@ body {
   color: #fff;
   padding: 6px 14px;
   border-radius: 6px;
+  margin: 5px;
 }
 .rightbar .back{
   background: #2cd692;
@@ -118,6 +122,7 @@ body {
   color: #fff;
   padding: 6px 14px;
   border-radius: 6px;
+   margin: 5px;
 }
 #hide_prop{
   color:red;
@@ -202,6 +207,12 @@ body {
   color: #fff;
   padding: 6px 14px;
   border-radius: 6px;
+  cursor: pointer;
+}
+.btnDiv{
+  display:flex;
+  justify-content: space-between;
+  gap:40px;
 }
 
 /* Canvas */
@@ -248,12 +259,14 @@ body {
 .useColor i{
   font-size: 1.5rem;
   color: skyblue;
+  cursor: pointer;
 }
 .useColor input{
   padding: 50px 5px 20px 5px;
   position: absolute;
   width: 100%;
   height: 100%;
+  cursor: pointer;
   background-color: transparent;
   z-index: 1;
   left:0;
@@ -298,10 +311,59 @@ body {
   color: white;
   font-size: 20px;
 }
+/* hiding section css for responsive */
+.responsive_icon{
+  display: none;
+}
+.responsive_icon.btnShow{
+  font-size: 30px;
+}
+#display_btn,#display_menu{
+  display: none;
+}
+
 
 /* Responsive */
 @media (max-width: 768px) {
-  .sidebar {
-    display: none;
+  .responsive_icon{
+    display: block;
+  }
+  .toolbar{
+    display: flex;
+    position: sticky;
+    padding: 10px 0px;
+    flex-wrap: wrap;
+    height: 120px;
+  }
+  .topbar{
+    justify-content: space-between;
+    padding-inline: 5px;
+  }
+  .left_slide{
+    position: absolute;
+    left: -100%;
+    transition: all 0.3s ease;
+    top: 35px;
+    z-index:10;
+    height:93vh;
+    
+  }
+  .left_slide .function{
+    background-color: rgb(49, 47, 47);  
+  }
+  .btnDiv{
+    display: flex;
+    flex-direction: column;
+    position:absolute;
+    padding:5px;
+    right: 0;
+    top:-100%;
+    z-index: 10;
+    gap:10px;
+    transition: all 0.3s ease;
+  }
+  .rightbar{
+    width: 140px;
+    z-index: 10;
   }
 }
