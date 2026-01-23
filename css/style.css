@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+  font-family: Poppins;
+  background: #f5f6fa;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #6c5ce7;
+  color: white;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.btn {
+  background: white;
+  color: #6c5ce7;
+  padding: 8px 15px;
+  border-radius: 6px;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  width: 150px;
+  text-align: center;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  width: 300px;
+  border-radius: 10px;
+}
+
+.box input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius:20px;
+  outline: none;
+  border: 1px solid black;
+
+}
+.box button{
+  border-radius:20px;
+  font-size: 1rem;
+  border: none;
+  transition: all 0.2s ease; 
+
+}
+.box button:hover{
+  background-color: rgb(161, 210, 194);
+}
+.dashboard {
+  display: flex;
+  height: 100vh;
+}
+
+aside {
+  width: 200px;
+  background: #2d3436;
+  padding: 20px;
+  color: white;
+}
+
+aside button, input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+main {
+  flex: 1;
+  background: white;
+  position: relative;
+}

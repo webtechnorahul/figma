@@ -40,7 +40,7 @@ body {
 }
 
 
-/* LEFT PANEL */
+/* LEFT Sidebar */
 .left_slide{
   display:flex;
   width:250px;
@@ -83,6 +83,59 @@ body {
 }
 /* end left panel */
 
+/* Right bar */
+.rightbar {
+  display: none;
+  width: 220px;
+  padding: 20px 15px;
+  position: fixed;
+  right: 0;
+  top: 35px;
+  height: 100vh;
+  font-family: sans-serif;
+  z-index: 1;
+}
+
+.rightbar h3 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+.rightbar .front{
+  background: #8920c6;
+  border: none;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+.rightbar .back{
+  background: #2cd692;
+  border: none;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+#hide_prop{
+  color:red;
+}
+
+.prop {
+  margin-bottom: 12px;
+}
+
+.prop label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.prop input {
+  width: 100%;
+  padding: 6px;
+  font-size: 14px;
+}
+
 /* pages section */
 #pages{
   display:flex;
@@ -94,6 +147,11 @@ body {
 }
 #pages span{
   font-size: 1.2rem;
+}
+.item{
+  display: flex;
+  justify-content: space-between;
+
 }
 /* end pages section */
 
@@ -131,7 +189,7 @@ body {
   border-bottom: 1px solid #2a2a2a;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content:space-around;
   padding: 0 20px;
 }
 
@@ -160,6 +218,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 15px;
+  overflow-y: hidden;
 }
 
 .toolbar button {
@@ -204,7 +263,7 @@ body {
 }
 
 /* ELEMENTS */
-.box, .circle, .text {
+.box, .circle, .text,.triangle {
   position: absolute;
   cursor: move;
 }
@@ -214,6 +273,16 @@ body {
   height: 80px;
   background: #4fa3ff;
 }
+.triangle {
+  position: absolute;
+  width: 80px;
+  height: 70px;
+  background: #14b9c4;
+
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  cursor: move;
+}
+
 
 .circle {
   width: 80px;

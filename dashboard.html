@@ -5,7 +5,7 @@
 <title>Figma Style Editor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./css/dashStyle.css">
 
 <link
   href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css"
@@ -27,10 +27,11 @@
     Go to Home
   </div>
 </div>
-    <i class="ri-file-text-line main_icon"><span>File</span></i>
+    <i class="ri-save-2-line main_icon" id="saveBtn"><span>Save</span></i>
     <i class="ri-add-circle-line main_icon"><span>Assets</span></i>
     <i class="ri-search-line main_icon"><span>Find</span></i>
     <i class="ri-settings-line main_icon"><span>Variables</span></i>
+    <i class="ri-share-line main_icon" id="shareBtn"><span>share</span></i>
   </div>
 
   <!-- SIDEBAR -->
@@ -49,7 +50,8 @@
       </p>
 
       <!-- pages auto create here -->
-      <div id="pagesList"></div>
+      <div id="pagesList">
+      </div>
     </div>
 
     <!-- ✅ LAYERS -->
@@ -60,11 +62,33 @@
 
   </div>
 </div>
-<!-- Right sidebar -->
- <!-- <div class="right_slde">
-  
-  <div class="design"></div>
- </div> -->
+<!-- right s -->
+<!-- RIGHT SIDEBAR -->
+<div class="rightbar">
+
+  <h3>Properties<span id="hide_prop"><i class="ri-close-large-line"></i></span></h3>
+
+  <div class="property">
+    <div class="prop">
+    <label>Width</label>
+    <input type="number" id="widthInput" />
+  </div>
+
+  <div class="prop">
+    <label>Height</label>
+    <input type="number" id="heightInput" />
+  </div>
+  <div class="prop">
+    <label>Position</label>
+    <input type="number" id="znIndexInput" />
+  </div>
+  <button class="front" onclick="bringToFront()">Front</button>
+  <button class="back" onclick="sendToBack()">Send To Back</button>
+  </div>
+  <div class="deletePage">
+    <p></p>
+  </div>
+</div>
 
 <!-- MAIN AREA -->
 <div class="main">
@@ -75,7 +99,7 @@
     <div>
     <button id="saveBtn">Save</button>
   </div>
-    <button>Share</button>
+    <button id="downloadBtn"><i class="ri-download-2-line"></i> Download</button>
   </div>
 
   <!-- ✅ SINGLE CANVAS ONLY -->
@@ -89,6 +113,10 @@
 
     <button onclick="addCircle()">
       <i class="ri-circle-line"></i>
+    </button>
+
+    <button onclick="addTriangle()">
+      <i class="ri-triangle-line"></i>
     </button>
 
     <button onclick="addText()">
@@ -111,6 +139,7 @@
 
 </div>
 
-<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="./js/dashStyle.js"></script>
 </body>
 </html>
