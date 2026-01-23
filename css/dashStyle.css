@@ -34,13 +34,13 @@ body {
   transition: 0.2s ease;
 }
 
-/* hover par show */
+/* hover menu */
 .menu-wrapper:hover .menu-tooltip {
   opacity: 1;
 }
 
 
-/* LEFT Sidebar */
+/* Left Sidebar */
 .left_slide{
   display:flex;
   width:250px;
@@ -53,6 +53,7 @@ body {
   padding:15px;
 
 }
+/* left side icon css */
 .function .main_icon{
   display: flex;
   flex-direction:column;
@@ -62,6 +63,7 @@ body {
   color:rgb(139, 137, 137);
   font-size: 0.7rem;
 }
+/* draft section */
 .sidebar {
   width: 240px;
   background: #181818;
@@ -102,6 +104,7 @@ body {
   margin-bottom: 15px;
   font-size: 16px;
 }
+/* element send front and back css */
 .rightbar .front{
   background: #8920c6;
   border: none;
@@ -119,7 +122,7 @@ body {
 #hide_prop{
   color:red;
 }
-
+/* rightbar text manage */
 .prop {
   margin-bottom: 12px;
 }
@@ -175,14 +178,14 @@ body {
   background: #2b2b2b;
 }
 
-/* MAIN */
+/* Main */
 .main {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-/* TOP BAR */
+/* Topbar section */
 .topbar {
   height: 50px;
   background: #1e1e1e;
@@ -201,7 +204,7 @@ body {
   border-radius: 6px;
 }
 
-/* CANVAS */
+/* Canvas */
 .canvas {
   flex: 1;
   background: #242424;
@@ -209,7 +212,7 @@ body {
   overflow: hidden;
 }
 
-/* BOTTOM TOOLBAR */
+/* Bottom Toolbar */
 .toolbar {
   height: 55px;
   background: #1c1c1c;
@@ -262,7 +265,7 @@ body {
   background: #3a3a3a;
 }
 
-/* ELEMENTS */
+/* Elements */
 .box, .circle, .text,.triangle {
   position: absolute;
   cursor: move;
@@ -296,7 +299,7 @@ body {
   font-size: 20px;
 }
 
-/* RESPONSIVE */
+/* Responsive */
 @media (max-width: 768px) {
   .sidebar {
     display: none;

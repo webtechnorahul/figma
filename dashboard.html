@@ -15,7 +15,7 @@
 
 <body>
 
-<!-- LEFT SIDEBAR -->
+<!-- Left Sidebar -->
 <div class="left_slide">
 
   <!-- TOP ICONS -->
@@ -62,8 +62,7 @@
 
   </div>
 </div>
-<!-- right s -->
-<!-- RIGHT SIDEBAR -->
+<!-- Right Sidebar -->
 <div class="rightbar">
 
   <h3>Properties<span id="hide_prop"><i class="ri-close-large-line"></i></span></h3>
@@ -90,10 +89,10 @@
   </div>
 </div>
 
-<!-- MAIN AREA -->
+<!-- Main area -->
 <div class="main">
 
-  <!-- TOP BAR -->
+  <!-- Topbasr -->
   <div class="topbar">
     <span id="projectTitle">Untitled</span>
     <div>
@@ -102,44 +101,47 @@
     <button id="downloadBtn"><i class="ri-download-2-line"></i> Download</button>
   </div>
 
-  <!-- ✅ SINGLE CANVAS ONLY -->
+  <!-- single canvas only -->
   <div class="canvas" id="canvas"></div>
 
-  <!-- TOOLS -->
+  <!-- Toolbar in bottom -->
   <div class="toolbar">
+    <!-- Add Shape rectangle -->
     <button onclick="addBox()">
       <i class="ri-rectangle-line"></i>
     </button>
-
+    <!-- Add Shape circle -->
     <button onclick="addCircle()">
       <i class="ri-circle-line"></i>
     </button>
-
+    <!-- Add Shape triangle -->
     <button onclick="addTriangle()">
       <i class="ri-triangle-line"></i>
     </button>
-
+    <!-- Add text -->
     <button onclick="addText()">
       <i class="ri-input-method-line"></i>
     </button>
-
+    <!-- Background color change -->
     <button id="bg_color" class="useColor">
       <i class="ri-palette-line"></i>
       <input type="color" value="#14b9c4" id="colorPicker">
     </button>
+    <!-- Text color change -->
     <button id="text_color" class="useColor">
       <i class="ri-font-color"></i>
       <input type="color" value="#14b9c4" id="textColor">
     </button>
-
+    <!-- Delete Element in canvas -->
     <button onclick="deleteItem()">
       <i class="ri-delete-bin-line"></i>
     </button>
   </div>
 
 </div>
-
+<!-- Script to download and share -->
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<!-- Main Script -->
 <script src="./js/dashStyle.js"></script>
 </body>
 </html>

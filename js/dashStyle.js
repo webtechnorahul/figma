@@ -10,13 +10,14 @@ const widthInput = document.getElementById("widthInput");
 const heightInput = document.getElementById("heightInput");
 let rightSideBar=document.querySelector(".rightbar");
 let hide_prop=document.getElementById("hide_prop");
+// selected element closed
 let selected = null;
 // page system
 let pages = {};
 let currentPage = null;
 let pageCount = 0;
 
-/* create new page */
+// create new page 
 function createPage() {
   pageCount++;
 
@@ -38,7 +39,7 @@ function createPage() {
   }
 }
 
-/* switch page */
+// switch page
 function switchPage(pageId) {
 
   if (currentPage) {
@@ -168,12 +169,9 @@ function loadProject() {
   rebuildCanvas();
   rebuildLayers();
 }
+// add element function in canvas
 
-
-/* ===============================
-   ELEMENT ADD
-================================ */
-
+// add box | rectangle
 function addBox() {
   const div = document.createElement("div");
   div.className = "box";
@@ -187,7 +185,7 @@ function addBox() {
 
   addLayer("Rectangle", div);
 }
-
+// add circle
 function addCircle() {
   const div = document.createElement("div");
   div.className = "circle";
@@ -201,7 +199,7 @@ function addCircle() {
 
   addLayer("Circle", div);
 }
-
+// add text
 function addText() {
   const div = document.createElement("div");
   div.className = "text";
@@ -217,6 +215,7 @@ function addText() {
 
   addLayer("Text", div);
 }
+// add triangle
 function addTriangle() {
   const div = document.createElement("div");
 
@@ -233,26 +232,25 @@ function addTriangle() {
 
   addLayer("Triangle", div);
 }
-// WIDTH and height changer
+// width changer
 widthInput.addEventListener("input", () => {
   if (!selected) return;
 
   selected.style.width = widthInput.value + "px";
 });
+// height changer
 heightInput.addEventListener("input", () => {
   if (!selected) return;
 
   selected.style.height = heightInput.value + "px";
 });
+// z-index changer
 znIndexInput.addEventListener("input", () => {
   if (!selected) return;
   selected.style.zIndex = znIndexInput.value;
 });
 
-
-
-
-//color in background and text
+//color in background changer
 colorPicker.addEventListener("input", e => {
   if (!selected) return;
 
@@ -262,6 +260,7 @@ colorPicker.addEventListener("input", e => {
     selected.style.backgroundColor = e.target.value;
   }
 });
+//color in text changer
 textColor.addEventListener("input", e => {
   if (selected) {
     selected.style.color = e.target.value;
@@ -289,7 +288,7 @@ function addLayer(name, element) {
 
   layers.appendChild(div);
 }
-
+// remove element from layer
 function removeFromLayer(element) {
   document.querySelectorAll(".item").forEach(layer => {
     if (layer.dataset.id === element.dataset.id) {
@@ -328,15 +327,12 @@ addPageBtn.onclick = () => {
 // default page
 loadProject();
 
-// html animation ke liye
-
-
-
-/* menu icon ke liye*/
+// For use html function | animation
+// menu icon ke liye
 document.getElementById("menuIcon").onclick = () => {
   window.location.href = "index.html";
 };
-/*file name change karne(Untitled to custom name) ke liye*/
+//file name change karne(Untitled to custom name) ke liye
 
 projectTitle.addEventListener("click", enableRename);
 function enableRename() {
@@ -386,7 +382,7 @@ if (savedName) {
   projectTitle.innerText = savedName;
 }
 
-/*page hide click pages arrow icon*/
+//page hide click pages arrow icon
 // html function
 function hide(){
   if(pagesList.style.display=="none")
@@ -394,11 +390,11 @@ function hide(){
   else pagesList.style.display="none";
 
 }
-/* hide right sidebar */
+//hide right sidebar 
 hide_prop.addEventListener('click',()=>{
   rightSideBar.style.display="none";
 })
-/*page deletion code here */
+//page deletion code here
 function deleteSelectedPage() {
 
   if (!currentPage) {
@@ -412,33 +408,21 @@ function deleteSelectedPage() {
     return;
   }
 
-  // ✅ confirm popup
+  // confirm popup
   const confirmDelete = confirm(
     "Are you sure you want to delete this page?"
   );
 
   if (!confirmDelete) return;
-
-  /* =============================
-     DELETE FROM MEMORY
-  ==============================*/
-
+  // delete from memory
   delete pages[currentPage];
-
-  /* =============================
-     DELETE FROM UI
-  ==============================*/
-
+  // dlete from UI
   const pageDiv = document.querySelector(
     `[data-page="${currentPage}"]`
   );
 
   if (pageDiv) pageDiv.remove();
-
-  /* =============================
-     SWITCH TO ANOTHER PAGE
-  ==============================*/
-
+// switch to another page
   const remainingPages = Object.keys(pages);
   currentPage = remainingPages[0];
 
@@ -448,11 +432,7 @@ function deleteSelectedPage() {
   rebuildLayers();
   localStorage.removeItem('figmaProjects');
   saveProject();
-
-  /* =============================
-     🔥 DELETE FROM LOCALSTORAGE
-  ==============================*/
-
+// delete from localstorage
   const allProjects =
     JSON.parse(localStorage.getItem("figmaProjects")) || {};
 
@@ -464,7 +444,7 @@ function deleteSelectedPage() {
     allProjects[lastProjectId].pages = pages;
     allProjects[lastProjectId].currentPage = currentPage;
     allProjects[lastProjectId].pageCount = remainingPages.length;
-
+    // save in localstorage
     localStorage.setItem(
       "figmaProjects",
       JSON.stringify(allProjects)
@@ -472,7 +452,7 @@ function deleteSelectedPage() {
   }
 }
 
-/* share function here */
+// share function here 
 document.getElementById("shareBtn").onclick = shareProject;
 
 function shareProject() {
@@ -487,7 +467,7 @@ function shareProject() {
         { type: "image/png" }
       );
 
-      // ✅ modern browser support
+      //modern browser support
       if (navigator.share) {
 
         navigator.share({
@@ -509,7 +489,7 @@ function shareProject() {
     });
   });
 }
-/* download function work here */
+// download function work here
 document.getElementById("downloadBtn").onclick = downloadProject;
 
 function downloadProject() {
@@ -524,7 +504,7 @@ function downloadProject() {
     link.click();
   });
 }
-/* front bring the selected element */
+// front bring the selected element
 let globalZIndex = 0;
 function bringToFront() {
   if (!selected) return;
@@ -532,6 +512,7 @@ function bringToFront() {
   globalZIndex++;
   selected.style.zIndex = globalZIndex;
 }
+// back bring the selected element
 function sendToBack() {
   if (!selected) return;
   if(globalZIndex==0){

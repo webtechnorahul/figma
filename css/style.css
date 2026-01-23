@@ -3,7 +3,7 @@ body {
   font-family: Poppins;
   background: #f5f6fa;
 }
-
+/* Navbar css in index page*/
 nav {
   display: flex;
   justify-content: space-between;
@@ -24,18 +24,18 @@ nav a {
   padding: 8px 15px;
   border-radius: 6px;
 }
-
+/* Hero css in index page */
 .hero {
   text-align: center;
   padding: 80px;
 }
-
+/* features css in index page */
 .features {
   display: flex;
   justify-content: center;
   gap: 20px;
 }
-
+/* cards css in index page */
 .card {
   padding: 30px;
   background: white;
@@ -50,7 +50,7 @@ nav a {
   align-items: center;
   height: 100vh;
 }
-
+/* box css in login page */
 .box {
   background: white;
   padding: 30px;
@@ -77,10 +77,13 @@ nav a {
 .box button:hover{
   background-color: rgb(161, 210, 194);
 }
+/* dashboard css in login page */
+
 .dashboard {
   display: flex;
   height: 100vh;
 }
+/* aside css in login page */
 
 aside {
   width: 200px;
@@ -93,6 +96,7 @@ aside button, input {
   width: 100%;
   margin-bottom: 10px;
 }
+/* main css in login page */
 
 main {
   flex: 1;
