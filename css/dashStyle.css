@@ -107,6 +107,16 @@ body {
   margin-bottom: 15px;
   font-size: 16px;
 }
+/* arrow element left right top bottom */
+.arrow_div{
+  display: flex;
+  flex-wrap: wrap;
+  gap:20px;
+  padding: 5px;
+}
+.arrow_div button{
+  font-size: 1.5rem;
+}
 /* element send front and back css */
 .rightbar .front{
   background: #8920c6;

@@ -1,158 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Figma Style Editor</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="stylesheet" href="./css/dashStyle.css">
-
-<link
-  href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css"
-  rel="stylesheet"
-/>
-</head>
-
-<body>
-
-<!-- Left Sidebar -->
-<div class="left_slide">
-  <!-- TOP ICONS -->
-  <div class="function">
-    <div class="menu-wrapper">
-  <i class="ri-menu-2-line main_icon" id="menuIcon"></i>
-
-  <div class="menu-tooltip">
-    Go to Home
-  </div>
-</div>
-    <i class="ri-save-2-line main_icon" id="saveBtn"><span>Save</span></i>
-    <i class="ri-add-circle-line main_icon"><span>Assets</span></i>
-    <i class="ri-search-line main_icon"><span>Find</span></i>
-    <i class="ri-settings-line main_icon"><span>Variables</span></i>
-    <i class="ri-share-line main_icon" id="shareBtn"><span>share</span></i>
-  </div>
-
-  <!-- Sidebar -->
-  <div class="sidebar">
-
-    <h3>Drafts</h3>
-
-    <!-- Pages -->
-    <div class="section" id="page_sec">
-      <p>
-        <i class="ri-arrow-down-s-line arrow" onclick="hide()"></i>
-        Pages
-        <span id="addPage">
-          <i class="ri-add-line"></i>
-        </span>
-      </p>
-
-      <!-- pages auto create here -->
-      <div id="pagesList">
-      </div>
-    </div>
-
-    <!--Layer -->
-    <div class="section">
-      <p>Layers</p>
-      <div id="layers"></div>
-    </div>
-
-  </div>
-</div>
-<!-- Right Sidebar -->
-<div class="rightbar">
-
-  <h3>Properties<span id="hide_prop"><i class="ri-close-large-line"></i></span></h3>
-
-  <div class="property">
-    <div class="prop">
-    <label>Width</label>
-    <input type="number" id="widthInput" />
-  </div>
-
-  <div class="prop">
-    <label>Height</label>
-    <input type="number" id="heightInput" />
-  </div>
-  <div class="prop">
-    <label>Position</label>
-    <input type="number" id="znIndexInput" />
-  </div>
-  <button class="front" onclick="bringToFront()">Front</button>
-  <button class="back" onclick="sendToBack()">Send To Back</button>
-  </div>
-  <div class="deletePage">
-    <p></p>
-  </div>
-</div>
-
-<!-- Main area -->
-<div class="main">
-
-  <!-- Topbasr -->
-  <div class="topbar">
-    <div>
-      <label for="display_menu" class="responsive_icon" id="display_menuIcon"><i class="ri-menu-add-line"></i></label>
-      <input type="checkbox" id="display_menu" onclick="menuDisplay()">
-    </div>
     
-    <span id="projectTitle">Untitled</span>
-
-    <div>
-      <label for="display_btn" class="responsive_icon btnShow" id="display_btnIcon"><i class="ri-arrow-left-s-fill"></i></label>
-      <input type="checkbox" id="display_btn" onclick="btnDisplay()">
-    </div>
-
-    <div class="btnDiv">
-      <button id="saveBtn" onclick="saveProject()">Save</button>
-      <button id="downloadBtn" ><i class="ri-download-2-line"></i> Download</button>
-    </div>
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Figma Style Editor
+        </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./css/dashStyle.css">
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css"
+        rel="stylesheet" />
+    </head>
     
-  </div>
-
-  <!-- single canvas only -->
-  <div class="canvas" id="canvas"></div>
-
-  <!-- Toolbar in bottom -->
-  <div class="toolbar">
-    <!-- Add Shape rectangle -->
-    <button onclick="addBox()">
-      <i class="ri-rectangle-line"></i>
-    </button>
-    <!-- Add Shape circle -->
-    <button onclick="addCircle()">
-      <i class="ri-circle-line"></i>
-    </button>
-    <!-- Add Shape triangle -->
-    <button onclick="addTriangle()">
-      <i class="ri-triangle-line"></i>
-    </button>
-    <!-- Add text -->
-    <button onclick="addText()">
-      <i class="ri-input-method-line"></i>
-    </button>
-    <!-- Background color change -->
-    <button id="bg_color" class="useColor">
-      <i class="ri-palette-line"></i>
-      <input type="color" value="#14b9c4" id="colorPicker">
-    </button>
-    <!-- Text color change -->
-    <button id="text_color" class="useColor">
-      <i class="ri-font-color"></i>
-      <input type="color" value="#14b9c4" id="textColor">
-    </button>
-    <!-- Delete Element in canvas -->
-    <button onclick="deleteItem()">
-      <i class="ri-delete-bin-line"></i>
-    </button>
-  </div>
-
-</div>
-<!-- Script to download and share -->
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<!-- Main Script -->
-<script src="./js/dashStyle.js"></script>
-</body>
-</html>
+    <body>
+        <!-- Left Sidebar -->
+        <div class="left_slide">
+            <!-- TOP ICONS -->
+            <div class="function">
+                <div class="menu-wrapper">
+                    <i class="ri-menu-2-line main_icon" id="menuIcon">
+                    </i>
+                    <div class="menu-tooltip">
+                        Go to Home
+                    </div>
+                </div>
+                <i class="ri-save-2-line main_icon" id="saveBtn" onclick="saveProject()">
+                    <span>
+                        Save
+                    </span>
+                </i>
+                <i class="ri-add-circle-line main_icon">
+                    <span>
+                        Assets
+                    </span>
+                </i>
+                <i class="ri-search-line main_icon">
+                    <span>
+                        Find
+                    </span>
+                </i>
+                <i class="ri-settings-line main_icon">
+                    <span>
+                        Variables
+                    </span>
+                </i>
+                <i class="ri-share-line main_icon" id="shareBtn">
+                    <span>
+                        share
+                    </span>
+                </i>
+            </div>
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3>
+                    Drafts
+                </h3>
+                <!-- Pages -->
+                <div class="section" id="page_sec">
+                    <p>
+                        <i class="ri-arrow-down-s-line arrow" onclick="hide()">
+                        </i>
+                        Pages
+                        <span id="addPage">
+                            <i class="ri-add-line">
+                            </i>
+                        </span>
+                    </p>
+                    <!-- pages auto create here -->
+                    <div id="pagesList">
+                    </div>
+                </div>
+                <!--Layer -->
+                <div class="section">
+                    <p>
+                        Layers
+                    </p>
+                    <div id="layers">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Right Sidebar -->
+        <div class="rightbar">
+            <h3>
+                Properties
+                <span id="hide_prop">
+                    <i class="ri-close-large-line">
+                    </i>
+                </span>
+            </h3>
+            <div class="property">
+                <div class="prop">
+                    <label>
+                        Width
+                    </label>
+                    <input type="number" id="widthInput" />
+                </div>
+                <div class="prop">
+                    <label>
+                        Height
+                    </label>
+                    <input type="number" id="heightInput" />
+                </div>
+                <div class="prop">
+                    <label>
+                        Position
+                    </label>
+                    <input type="number" id="znIndexInput" />
+                </div>
+                <button class="front" onclick="bringToFront()">
+                    Front
+                </button>
+                <button class="back" onclick="sendToBack()">
+                    Send To Back
+                </button>
+            </div>
+            <div class="arrow_div">
+                <button onclick="moveElement('left')">
+                    <i class="ri-arrow-left-fill">
+                    </i>
+                </button>
+                <button onclick="moveElement('right')">
+                    <i class="ri-arrow-right-fill">
+                    </i>
+                </button>
+                <button onclick="moveElement('top')">
+                    <i class="ri-arrow-up-fill">
+                    </i>
+                </button>
+                <button onclick="moveElement('bottom')">
+                    <i class="ri-arrow-down-fill">
+                    </i>
+                </button>
+            </div>
+            <div class="deletePage">
+                <p>
+                </p>
+            </div>
+        </div>
+        <!-- Main area -->
+        <div class="main">
+            <!-- Topbasr -->
+            <div class="topbar">
+                <div>
+                    <label for="display_menu" class="responsive_icon" id="display_menuIcon">
+                        <i class="ri-menu-add-line">
+                        </i>
+                    </label>
+                    <input type="checkbox" id="display_menu" onclick="menuDisplay()">
+                </div>
+                <span id="projectTitle">
+                    Untitled
+                </span>
+                <div>
+                    <label for="display_btn" class="responsive_icon btnShow" id="display_btnIcon">
+                        <i class="ri-arrow-left-s-fill">
+                        </i>
+                    </label>
+                    <input type="checkbox" id="display_btn" onclick="btnDisplay()">
+                </div>
+                <div class="btnDiv">
+                    <button id="saveBtn" onclick="saveProject()">
+                        Save
+                    </button>
+                    <button id="downloadBtn">
+                        <i class="ri-download-2-line">
+                        </i>
+                        Download
+                    </button>
+                </div>
+            </div>
+            <!-- single canvas only -->
+            <div class="canvas" id="canvas">
+            </div>
+            <!-- Toolbar in bottom -->
+            <div class="toolbar">
+                <!-- Add Shape rectangle -->
+                <button onclick="addBox()">
+                    <i class="ri-rectangle-line">
+                    </i>
+                </button>
+                <!-- Add Shape circle -->
+                <button onclick="addCircle()">
+                    <i class="ri-circle-line">
+                    </i>
+                </button>
+                <!-- Add Shape triangle -->
+                <button onclick="addTriangle()">
+                    <i class="ri-triangle-line">
+                    </i>
+                </button>
+                <!-- Add text -->
+                <button onclick="addText()">
+                    <i class="ri-input-method-line">
+                    </i>
+                </button>
+                <!-- Background color change -->
+                <button id="bg_color" class="useColor">
+                    <i class="ri-palette-line">
+                    </i>
+                    <input type="color" value="#14b9c4" id="colorPicker">
+                </button>
+                <!-- Text color change -->
+                <button id="text_color" class="useColor">
+                    <i class="ri-font-color">
+                    </i>
+                    <input type="color" value="#14b9c4" id="textColor">
+                </button>
+                <!-- Delete Element in canvas -->
+                <button onclick="deleteItem()">
+                    <i class="ri-delete-bin-line">
+                    </i>
+                </button>
+            </div>
+        </div>
+        <!-- Script to download and share -->
+        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
+        </script>
+        <!-- Main Script -->
+        <script src="./js/dashStyle.js">
+        </script>
+    </body>
+  </html>

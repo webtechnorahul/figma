@@ -555,3 +555,49 @@ function btnDisplay(){
     btnDiv.style.top="-100%";
 }
 }
+
+document.addEventListener("keydown", e => {
+  if (!selected) return;
+
+  let step = 10;
+
+  let left = parseInt(selected.style.left || 0);
+  let top = parseInt(selected.style.top || 0);
+
+  if (e.key === "ArrowRight") selected.style.left = left + step + "px";
+  if (e.key === "ArrowLeft") selected.style.left = left - step + "px";
+  if (e.key === "ArrowUp") selected.style.top = top - step + "px";
+  if (e.key === "ArrowDown") selected.style.top = top + step + "px";
+});
+
+// kitna pixel move karna hai (laptop standard)
+
+function moveElement(direction) {
+const MOVE_PX = 10;
+  if (!selected) {
+    alert("Select an element first");
+    return;
+  }
+
+  let left = parseInt(selected.style.left || 0);
+  let top  = parseInt(selected.style.top || 0);
+
+  switch (direction) {
+
+    case "left":
+      selected.style.left = left - MOVE_PX + "px";
+      break;
+
+    case "right":
+      selected.style.left = left + MOVE_PX + "px";
+      break;
+
+    case "top":
+      selected.style.top = top - MOVE_PX + "px";
+      break;
+
+    case "bottom":
+      selected.style.top = top + MOVE_PX + "px";
+      break;
+  }
+}
