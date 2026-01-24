@@ -74,11 +74,17 @@ function makeDraggable(el) {
       selected.style.border="none";
       document.onmousemove = null;
     };
+    
+
      // show current size
   widthInput.value = el.offsetWidth;
   heightInput.value = el.offsetHeight;
   znIndexInput.value = window.getComputedStyle(el).zIndex;
 
+  };
+  el.onclick = () => {
+      selected = el;
+      fetchBorderRadiusCorners();
   };
 }
 //save file in localstorage
@@ -228,6 +234,76 @@ function addTriangle() {
 
   addLayer("Triangle", div);
 }
+// text weight change means bold function
+function textBold() {
+  if (!selected) return alert("Select element");
+
+  const current = window.getComputedStyle(selected).fontWeight;
+
+  selected.style.fontWeight =
+    current === "700" || current === "bold" ? "normal" : "bold";
+}
+// border radius change
+function setBorderRadius(value) {
+  if (!selected) return alert("Select element");
+
+  selected.style.borderRadius = value + "px";
+}
+// font increase function
+function fontPlus() {
+  if (!selected) return;
+
+  let size = parseInt(window.getComputedStyle(selected).fontSize);
+  selected.style.fontSize = (size + 2) + "px";
+}
+// font decrease function
+function fontMinus() {
+  if (!selected) return;
+
+  let size = parseInt(window.getComputedStyle(selected).fontSize);
+  selected.style.fontSize = (size - 2) + "px";
+}
+// border radius of each corner
+function setBorderRadiusCorner(corner, value) {
+  if (!selected) return;
+
+  // triangle par radius possible nahi
+  if (selected.classList.contains("triangle")) return;
+
+  value = value + "px";
+
+  switch (corner) {
+    case "tl":
+      selected.style.borderTopLeftRadius = value;
+      break;
+
+    case "tr":
+      selected.style.borderTopRightRadius = value;
+      break;
+
+    case "br":
+      selected.style.borderBottomRightRadius = value;
+      break;
+
+    case "bl":
+      selected.style.borderBottomLeftRadius = value;
+      break;
+  }
+}
+
+// radius update function
+function fetchBorderRadiusCorners() {
+  if (!selected) return;
+
+  const style = getComputedStyle(selected);
+
+  tl.value = parseInt(style.borderTopLeftRadius) || 0;
+  tr.value = parseInt(style.borderTopRightRadius) || 0;
+  br.value = parseInt(style.borderBottomRightRadius) || 0;
+  bl.value = parseInt(style.borderBottomLeftRadius) || 0;
+}
+
+
 // width changer
 widthInput.addEventListener("input", () => {
   if (!selected) return;
@@ -280,6 +356,7 @@ function addLayer(name, element) {
 
   div.onclick = () => {
     selected = element;
+    fetchBorderRadiusCorners();
   };
 
   layers.appendChild(div);
@@ -313,7 +390,11 @@ function rebuildLayers() {
 function rebuildCanvas() {
   Array.from(canvas.children).forEach(el => {
     makeDraggable(el);
-    el.onclick = () => (selected = el);
+    el.onclick = () => {
+      selected = el;
+      fetchBorderRadiusCorners();
+    };
+
   });
 }
 // add pages
@@ -395,6 +476,10 @@ function hide(){
 hide_prop.addEventListener('click',()=>{
   rightSideBar.style.display="none";
 })
+// display right bar
+function display_prop(){
+rightSideBar.style.display="flex";
+}
 //page deletion code here
 function deleteSelectedPage() {
 

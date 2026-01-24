@@ -8,8 +8,19 @@ body {
   display: flex;
   height: 100vh;
   background: #1e1e1e;
-  color: #fff;
+  color: #f8e9e9;
   overflow: hidden;
+}
+input,button{
+  background-color: #e7e3e3;
+  
+}
+input{
+  padding:3px 5px;
+  margin-inline: 5px;
+}
+button{
+  cursor: pointer;
 }
 .menu-wrapper {
   position: relative;
@@ -95,10 +106,11 @@ body {
   padding: 20px 15px;
   position: fixed;
   right: 0;
-  top: 35px;
+  top: 45px;
   height: 100vh;
   font-family: sans-serif;
   z-index: 1;
+  overflow: scroll;
 }
 
 .rightbar h3 {
@@ -106,6 +118,9 @@ body {
   justify-content: space-between;
   margin-bottom: 15px;
   font-size: 16px;
+}
+.display_prop{
+  display:none;
 }
 /* arrow element left right top bottom */
 .arrow_div{
@@ -132,10 +147,28 @@ body {
   color: #fff;
   padding: 6px 14px;
   border-radius: 6px;
-   margin: 5px;
+   margin-bottom: 1.5rem;
+}
+.rightbar div{
+  margin-top:5px;
+}
+.fontSizeBtn{
+  width:1.7rem;
+  font-size: 1.7rem;
+  margin:5px;
 }
 #hide_prop{
   color:red;
+}
+.border_radiusEach{
+  margin:10px 0px;
+}
+.border_radiusEach label{
+  color:#aaa
+}
+.border_radiusEach input{
+  height: 1.5rem;
+  margin: 4px 0px;
 }
 /* rightbar text manage */
 .prop {
@@ -207,8 +240,8 @@ body {
   border-bottom: 1px solid #2a2a2a;
   display: flex;
   align-items: center;
-  justify-content:space-around;
-  padding: 0 20px;
+  justify-content:space-between;
+  padding-right:20px;
 }
 
 .topbar button {
@@ -373,7 +406,14 @@ body {
     transition: all 0.3s ease;
   }
   .rightbar{
-    width: 140px;
+    width: 150px;
     z-index: 10;
+    overflow: auto;
+    flex-direction: column;
+    bottom:45px;
+    background-color: #2c2b2b;
+  }
+  .display_prop{
+    display:block;
   }
 }

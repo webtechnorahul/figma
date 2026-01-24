@@ -7,9 +7,10 @@ body {
 nav {
   display: flex;
   justify-content: space-between;
-  padding: 20px;
   background: #6c5ce7;
   color: white;
+  align-items: center;
+  padding-inline: 20px;
 }
 
 nav a {
@@ -34,14 +35,31 @@ nav a {
   display: flex;
   justify-content: center;
   gap: 20px;
+  padding: 10px;
 }
+.features_about{
+  margin-bottom: 10px;
+}
+
 /* cards css in index page */
-.card {
+.features .card {
   padding: 30px;
   background: white;
   border-radius: 10px;
   width: 150px;
+  text-align: center; 
+}
+.features_about .card{
+  padding: 15px;
+  margin-bottom: 50px;
+  background: white;
+  border-radius: 10px;
+  width: 150px;
   text-align: center;
+}
+.card p{
+  color: rgb(155, 155, 248);
+  font-weight: 200;
 }
 
 .center {
@@ -103,3 +121,20 @@ main {
   background: white;
   position: relative;
 }
+/* footer */
+.app-footer {
+  width: 100%;
+  height: 40px;
+  background: #111;
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
+  letter-spacing: 0.5px;
+}
+
